@@ -1,0 +1,25 @@
+services:
+  go-mcp:
+    build: ./go-mcp
+    ports:
+      - "3000:3000"
+    environment:
+      - PYTHON_AGENT_URL=http://python-agent:8000
+    depends_on:
+      python-agent:
+        condition: service_healthy
+
+  python-agent:
+    build: ./python-agent
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      - LANGCHAIN_TRACING_V2=true
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/docs')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s

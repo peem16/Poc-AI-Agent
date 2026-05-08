@@ -1,0 +1,6 @@
+fastapi==0.115.5
+uvicorn==0.32.1
+langgraph==0.2.53
+langchain-anthropic==0.3.0
+langchain-core==0.3.25
+pydantic==2.10.3
